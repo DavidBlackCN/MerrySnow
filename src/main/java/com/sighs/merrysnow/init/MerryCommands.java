@@ -16,9 +16,7 @@ public class MerryCommands {
     }
 
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext registryAccess, Commands.CommandSelection environment) {
-        LiteralArgumentBuilder<CommandSourceStack> BiomeCommand =
-                Commands.literal("biomeid")
-                        .requires(source -> true);
+        LiteralArgumentBuilder<CommandSourceStack> BiomeCommand = Commands.literal("biomeid");
 
         BiomeCommand.then(Commands.literal("current").executes(context -> {
             ServerPlayer player = context.getSource().getPlayer();

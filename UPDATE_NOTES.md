@@ -9,3 +9,8 @@
 - ⬆️ chore(migration): add support for Minecraft 26.3 with updated Fabric and configuration dependencies
 - ♻️ refactor(client): adapt sunny snow controls and mouse events to Minecraft 26.3 SDL input
 - 🐛 fix(config): restore the Mod Menu configuration screen with Cloth Config 26.3
+
+- ⬆️ chore(migration): add support for Minecraft 26.4 with Fabric Loader 0.20.1, Fabric Loom 1.19.7, and Gradle 9.8.2
+- ♻️ refactor(config): migrate to ForgeConfigAPI Port v6 and keep existing `merrysnow-common.toml` settings
+- ♻️ refactor(client): read mouse button states from SDL for sunny snow controls
+- 🐛 fix(commands): keep `/biomeid` available to all players with the new command serialization format

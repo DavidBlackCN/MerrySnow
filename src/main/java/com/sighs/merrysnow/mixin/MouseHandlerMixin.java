@@ -1,10 +1,10 @@
 package com.sighs.merrysnow.mixin;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import com.sighs.merrysnow.event.InputEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.input.MouseButtonInfo;
+import org.lwjgl.sdl.SDLMouse;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -18,15 +18,6 @@ public abstract class MouseHandlerMixin {
     private double xpos;
     @Shadow
     private double ypos;
-
-    @Shadow
-    public abstract boolean isLeftPressed();
-
-    @Shadow
-    public abstract boolean isMiddlePressed();
-
-    @Shadow
-    public abstract boolean isRightPressed();
 
     @Shadow
     @Final
@@ -65,10 +56,13 @@ public abstract class MouseHandlerMixin {
             ),
             cancellable = true
     )
-    private void diligentstalker$onScroll(long window, double xOffset, double yOffset, CallbackInfo ci, @Local(ordinal = 0, argsOnly = true) double g, @Local(ordinal = 1, argsOnly = true) double h) {
+    private void merrysnow$onScroll(long window, double xOffset, double yOffset, CallbackInfo ci) {
+        int buttons = SDLMouse.SDL_GetMouseState(null, null);
         if (InputEvent.MOUSE_SCROLL.invoker().onMouseScroll(
-                g, h, xpos, ypos,
-                isLeftPressed(), isMiddlePressed(), isRightPressed()
+                xOffset, yOffset, xpos, ypos,
+                (buttons & SDLMouse.SDL_BUTTON_LMASK) != 0,
+                (buttons & SDLMouse.SDL_BUTTON_MMASK) != 0,
+                (buttons & SDLMouse.SDL_BUTTON_RMASK) != 0
         )) {
             ci.cancel();
         }

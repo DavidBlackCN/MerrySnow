@@ -42,7 +42,7 @@ public abstract class LevelMixin {
         }
     }
 
-    @Redirect(method = {"updateSkyBrightness", "isRaining"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getRainLevel(F)F"))
+    @Redirect(method = "isRaining", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getRainLevel(F)F"))
     private float clear(Level instance, float v) {
         return Utils.redirectRainLevel(instance, v);
     }

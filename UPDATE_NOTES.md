@@ -14,3 +14,5 @@
 - ♻️ refactor(config): migrate to ForgeConfigAPI Port v6 and keep existing `merrysnow-common.toml` settings
 - ♻️ refactor(client): read mouse button states from SDL for sunny snow controls
 - 🐛 fix(commands): keep `/biomeid` available to all players with the new command serialization format
+
+- ⬆️ chore(migration): update to Minecraft 26.4.1 with Fabric API 0.170.1+26.4.1, ForgeConfigAPI Port 26.4.4, Cloth Config 26.4.173, and Mod Menu 22.0.0-rc.3

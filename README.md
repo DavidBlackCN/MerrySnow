@@ -60,7 +60,7 @@
 
 ## 配置
 
-配置文件位于 `config/merrysnow-common.toml`（基于 ForgeConfigAPI Port）。从 26.3 升级时可直接沿用原配置。安装 [Mod Menu](https://modrinth.com/mod/modmenu) 和 [Cloth Config](https://modrinth.com/mod/cloth-config) 后，可在游戏内修改设置。
+配置文件位于 `config/merrysnow-common.toml`（基于 ForgeConfigAPI Port）。从 26.3 或 26.4 升级时可直接沿用原配置。安装 [Mod Menu](https://modrinth.com/mod/modmenu) 和 [Cloth Config](https://modrinth.com/mod/cloth-config) 后，可在游戏内修改设置。
 
 ### 瑞雪功能
 
@@ -107,10 +107,10 @@ iceModify = ["minecraft:frozen_ocean=false"]
 
 ## 前置依赖
 
-- **Minecraft** 26.4
+- **Minecraft** 26.4.1
 - **Fabric Loader** 0.20.1+
-- **Fabric API** 0.169.3+26.4
-- **ForgeConfigAPI Port** 26.4.2+
+- **Fabric API** 0.170.1+26.4.1
+- **ForgeConfigAPI Port** 26.4.4+
 
 ### 可选依赖
 
@@ -125,7 +125,7 @@ iceModify = ["minecraft:frozen_ocean=false"]
 ./gradlew build
 ```
 
-输出 JAR 位于 `build/libs/MerrySnow-fabric-26.4-1.0.0.jar`。
+输出 JAR 位于 `build/libs/MerrySnow-fabric-26.4.1-1.0.0.jar`。
 
 环境要求：
 - JDK 25+
